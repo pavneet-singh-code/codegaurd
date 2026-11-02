@@ -4,8 +4,11 @@ import { AreaChart, Donut, HBars } from '../components/charts.jsx';
 
 export default function ProfessorOverview({ stats, user }) {
   const { totals, byAssignment, timeline, languageSplit, topPairs } = stats;
-  const week = timeline.slice(-7).reduce((n, d) => n + d.count, 0);
+  const week = timeline
+  .slice(-7)
+  .reduce((n, d) => n + d.count, 0);
   const needReview = topPairs.filter((p) => p.status === 'REVIEW_REQUIRED');
+  
   return (
     <>
       <PageHeader title={`Welcome back, ${user.name.split(' ')[0]}`} subtitle="Here is what is happening across your assignments.">
@@ -38,7 +41,7 @@ export default function ProfessorOverview({ stats, user }) {
                     <tr key={a._id}>
                       <td className="td !pl-0 font-medium"><Link className="text-indigo-700 hover:underline" to={`/assignments/${a._id}`}>{a.title}</Link></td>
                       <td className="td">{fmtDate(a.deadline)}</td><td className="td">{a.submitted}{a.late > 0 && <span className="ml-2"><Badge tone="amber">{a.late} late</Badge></span>}</td>
-                      <td className="td">{a.analysisCount ? a.flaggedPairs : <span className="text-slate-400">Not analysed</span>}</td><td className="td"><StatusBadge status={a.status} /></td>
+                      <td className="td">{a.analysisCount ? a.flaggedPairs : <span className="text-slate-400">Not analysed</span>}</td><td className="td"><StatusBadge status={a.status} /></td> 
                     </tr>
                   ))}
                 </tbody>
