@@ -26,7 +26,18 @@ export default function Progress() {
       <PageHeader title="Progress" subtitle="How you are doing across every assignment." />
       <StatStrip>
         <StatCard label="Completion" value={`${completion}%`} hint={`${totals.submitted} of ${totals.assignments} assignments`} icon="check" tone="emerald" />
-        <StatCard label="Total uploads" value={totals.versions} icon="upload" /><StatCard label="Avg. versions" value={totals.avgVersions} hint="Uploads per submitted assignment" icon="layers" tone="sky" />
+        <StatCard
+        label="Total uploads"
+        value={totals.versions}
+        icon="upload"
+      />
+      <StatCard
+        label="Avg. versions"
+        value={totals.avgVersions}
+        hint="Uploads per submitted assignment"
+        icon="layers"
+        tone="sky"
+      />
         <StatCard label="Late submissions" value={totals.lateSubmissions} icon="clock" tone="rose" />
       </StatStrip>
       <div className="grid gap-6 xl:grid-cols-3">
