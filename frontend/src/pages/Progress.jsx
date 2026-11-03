@@ -3,14 +3,24 @@ import { useStats } from '../context/StatsContext.jsx';
 import { Badge, ErrorMessage, Loading, PageHeader, Panel, StatCard, StatStrip, dueText, fmtDate } from '../components/ui.jsx';
 import { Donut, HBars } from '../components/charts.jsx';
 
-const stateBadge = { SUBMITTED: ['green', 'Submitted'], PENDING: ['amber', 'To do'], MISSED: ['red', 'Missed'] };
+const stateBadge = {
+  SUBMITTED: ['green', 'Submitted'],
+  PENDING: ['amber', 'To do'],
+  MISSED: ['red', 'Missed'],
+};
 
 export default function Progress() {
   const { stats, error } = useStats();
   if (!stats) return error ? <ErrorMessage error={error} /> : <Loading />;
   const { totals, assignments } = stats;
-  const submitted = assignments.filter((a) => a.submitted);
-  const completion = totals.assignments ? Math.round((totals.submitted / totals.assignments) * 100) : 0;
+
+  const submitted = assignments
+  .filter((a) => a.submitted);
+
+  const completion = totals.assignments
+  ? Math.round((totals.submitted / totals.assignments) * 100)
+  : 0;
+
   return (
     <>
       <PageHeader title="Progress" subtitle="How you are doing across every assignment." />
