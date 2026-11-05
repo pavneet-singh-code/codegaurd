@@ -20,7 +20,9 @@
   .btn { @apply inline-flex items-center justify-center rounded px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50; }
   .btn-primary { @apply bg-indigo-600 text-white hover:bg-indigo-700; }
   .btn-secondary { @apply border border-slate-300 bg-white text-ink hover:border-ink; }
+  
   .btn-danger { @apply border border-red-300 bg-white text-red-700 hover:bg-red-50; }
+
   .input { @apply w-full rounded border border-slate-300 bg-white px-3 py-2 text-sm text-ink placeholder:text-slate-400 focus:border-ink focus:outline-none focus:ring-1 focus:ring-ink; }
   .card { @apply rounded border border-slate-300 bg-white p-6; }
   .th { @apply px-4 py-2.5 text-left text-xs font-semibold text-slate-500; }
