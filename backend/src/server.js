@@ -15,4 +15,5 @@ async function main() {
   console.log(`MongoDB connected`);
   app.listen(env.port, () => console.log(`CodeGuard API listening on http://localhost:${env.port}`));
 }
+// Signal startup failures with a non-zero exit code so process supervisors can detect them.
 main().catch((err) => { console.error('Failed to start:', err.message); process.exit(1); });
