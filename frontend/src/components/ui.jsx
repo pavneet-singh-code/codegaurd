@@ -13,6 +13,15 @@ export function ErrorMessage({ error }) {
 export function LoadState({ error }) {
   return error ? <ErrorMessage error={error} /> : <Loading />;
 }
+// Text input with a magnifying-glass icon. Extra props (value, onChange, placeholder…) go to the <input>.
+export function SearchInput({ className = '', ...props }) {
+  return (
+    <div className={`relative ${className}`}>
+      <Icon name="search" className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+      <input className="input !pl-9" {...props} />
+    </div>
+  );
+}
 export function Empty({ title, children }) {
   return (
     <div className="rounded-lg border border-dashed border-slate-300 bg-white p-8 text-center">

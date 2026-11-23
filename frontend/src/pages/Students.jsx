@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { useStats } from '../context/StatsContext.jsx';
-import { Badge, Empty, LoadState, PageHeader, ScoreBar, StatCard, StatStrip } from '../components/ui.jsx';
-import Icon from '../components/icons.jsx';
+import { Badge, Empty, LoadState, SearchInput, PageHeader, ScoreBar, StatCard, StatStrip } from '../components/ui.jsx';
 
 export default function Students() {
   const { stats, error } = useStats();
@@ -19,7 +18,7 @@ export default function Students() {
         <StatCard label="Students" value={students.length} /><StatCard label="In a flagged pair" value={involved} hint="A reason to look, not a verdict" tone="amber" />
         <StatCard label="With late submissions" value={withLate} tone="rose" /><StatCard label="Avg. versions per student" value={avgVersions} />
       </StatStrip>
-      <div className="relative mb-4 max-w-xs"><Icon name="search" className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" /><input className="input !pl-9" placeholder="Search students" value={q} onChange={(e) => setQ(e.target.value)} /></div>
+      <SearchInput className="mb-4 max-w-xs" placeholder="Search students" value={q} onChange={(e) => setQ(e.target.value)} />
       {shown.length === 0 ? <Empty title="No students to show">{students.length ? 'No one matches your search.' : 'Students appear here once they submit work.'}</Empty> : (
         <div className="card overflow-x-auto !p-0">
           <table className="w-full min-w-[760px]">
