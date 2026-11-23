@@ -3,8 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import api, { errorMessage } from '../services/api.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useStats } from '../context/StatsContext.jsx';
-import { Badge, Empty, ErrorMessage, Loading, PageHeader, StatCard, StatStrip, StatusBadge, dueText, fmtDate } from '../components/ui.jsx';
-import Icon from '../components/icons.jsx';
+import { Badge, Empty, SearchInput, ErrorMessage, Loading, PageHeader, StatCard, StatStrip, StatusBadge, dueText, fmtDate } from '../components/ui.jsx';
 
 export default function Assignments() {
   const { user } = useAuth();
@@ -44,8 +43,7 @@ export default function Assignments() {
         </StatStrip>
       ))}
       <div className="mb-5 flex flex-wrap items-center gap-3">
-        <div className="relative w-full max-w-xs"><Icon name="search" className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-          <input className="input !pl-9" placeholder="Filter by title" value={q} onChange={(e) => setParams(e.target.value ? { q: e.target.value } : {})} /></div>
+        <SearchInput className="w-full max-w-xs" placeholder="Filter by title" value={q} onChange={(e) => setParams(e.target.value ? { q: e.target.value } : {})} />
         <select className="input !w-auto" value={status} onChange={(e) => setStatus(e.target.value)}><option value="">Any status</option><option value="OPEN">Open</option><option value="CLOSED">Closed</option></select>
         <select className="input !w-auto" value={lang} onChange={(e) => setLang(e.target.value)}><option value="">Any language</option><option value="java">Java</option><option value="python">Python</option></select>
         <span className="ml-auto text-sm text-slate-500">{shown.length} of {list.length}</span>

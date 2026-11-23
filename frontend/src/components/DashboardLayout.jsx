@@ -3,7 +3,7 @@ import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-do
 import { useAuth } from '../context/AuthContext.jsx';
 import { StatsProvider, useStats } from '../context/StatsContext.jsx';
 import Icon from './icons.jsx';
-import { dueText, pct } from './ui.jsx';
+import { SearchInput, dueText, pct } from './ui.jsx';
 
 const NAV = {
   PROFESSOR: [
@@ -140,9 +140,8 @@ function Topbar({ onMenu }) {
     <header className="sticky top-0 z-20 flex items-center gap-3 border-b border-slate-300 bg-white/95 px-4 py-3 backdrop-blur lg:px-8">
       <button className="rounded-lg p-2 text-slate-600 hover:bg-slate-100 lg:hidden" onClick={onMenu} aria-label="Open menu"><Icon name="menu" /></button>
       <h2 className="hidden text-lg font-extrabold tracking-tight sm:block">{titleFor(pathname)}</h2>
-      <form onSubmit={submit} className="relative ml-auto w-full max-w-sm" role="search">
-        <Icon name="search" className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-        <input className="input !pl-9" placeholder="Search assignments…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search assignments" />
+      <form onSubmit={submit} className="ml-auto w-full max-w-sm" role="search">
+        <SearchInput placeholder="Search assignments…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search assignments" />
       </form>
       <Bell /><UserMenu />
     </header>
