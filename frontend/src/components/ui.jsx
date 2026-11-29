@@ -9,6 +9,10 @@ export function ErrorMessage({ error }) {
   if (!error) return null;
   return <p className="rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700" role="alert">{error}</p>;
 }
+// What to show while data has not arrived yet: the error if the request failed, otherwise the loading text.
+export function LoadState({ error }) {
+  return error ? <ErrorMessage error={error} /> : <Loading />;
+}
 export function Empty({ title, children }) {
   return (
     <div className="rounded-lg border border-dashed border-slate-300 bg-white p-8 text-center">
