@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useStats } from '../context/StatsContext.jsx';
-import { Badge, ErrorMessage, Loading, PageHeader, Panel, StatCard, StatStrip, dueText, fmtDate } from '../components/ui.jsx';
+import { Badge, LoadState, PageHeader, Panel, StatCard, StatStrip, dueText, fmtDate } from '../components/ui.jsx';
 import { Donut, HBars } from '../components/charts.jsx';
 
 const stateBadge = {
@@ -11,7 +11,7 @@ const stateBadge = {
 
 export default function Progress() {
   const { stats, error } = useStats();
-  if (!stats) return error ? <ErrorMessage error={error} /> : <Loading />;
+  if (!stats) return <LoadState error={error} />;
   const { totals, assignments } = stats;
 
   const submitted = assignments

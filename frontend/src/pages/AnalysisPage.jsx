@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import api, { errorMessage } from '../services/api.js';
-import { Empty, ErrorMessage, Loading, PageHeader, StatusBadge, fmtDate } from '../components/ui.jsx';
+import { Empty, LoadState, ErrorMessage, PageHeader, StatusBadge, fmtDate } from '../components/ui.jsx';
 
 export default function AnalysisPage() {
   const { id } = useParams();
@@ -26,7 +26,7 @@ export default function AnalysisPage() {
   };
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
 
-  if (!assignment || !history) return error ? <ErrorMessage error={error} /> : <Loading />;
+  if (!assignment || !history) return <LoadState error={error} />;
   return (
     <div className="mx-auto max-w-3xl">
       <PageHeader title="Plagiarism analysis" subtitle={`${assignment.title}: ${assignment.submissionCount} student${assignment.submissionCount === 1 ? '' : 's'} have submitted`} />
