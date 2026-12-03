@@ -16,8 +16,8 @@ export default function Students() {
     <>
       <PageHeader title="Students" subtitle="Everyone who has submitted to one of your assignments." />
       <StatStrip>
-        <StatCard label="Students" value={students.length} icon="users" /><StatCard label="In a flagged pair" value={involved} hint="A reason to look, not a verdict" icon="flag" tone="amber" />
-        <StatCard label="With late submissions" value={withLate} icon="clock" tone="rose" /><StatCard label="Avg. versions per student" value={avgVersions} icon="layers" tone="sky" />
+        <StatCard label="Students" value={students.length} /><StatCard label="In a flagged pair" value={involved} hint="A reason to look, not a verdict" tone="amber" />
+        <StatCard label="With late submissions" value={withLate} tone="rose" /><StatCard label="Avg. versions per student" value={avgVersions} />
       </StatStrip>
       <div className="relative mb-4 max-w-xs"><Icon name="search" className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" /><input className="input !pl-9" placeholder="Search students" value={q} onChange={(e) => setQ(e.target.value)} /></div>
       {shown.length === 0 ? <Empty title="No students to show">{students.length ? 'No one matches your search.' : 'Students appear here once they submit work.'}</Empty> : (

@@ -31,14 +31,14 @@ export default function Assignments() {
       </PageHeader>
       {t && (isProf ? (
         <StatStrip>
-          <StatCard label="Total" value={t.assignments} icon="book" /><StatCard label="Open" value={t.open} icon="clock" tone="emerald" />
-          <StatCard label="Closed" value={t.closed} icon="lock" tone="rose" />
-          <StatCard label="Avg. students per assignment" value={t.assignments ? (t.latestSubmissions / t.assignments).toFixed(1) : '0'} icon="users" tone="sky" />
+          <StatCard label="Total" value={t.assignments} /><StatCard label="Open" value={t.open} tone="emerald" />
+          <StatCard label="Closed" value={t.closed} tone="rose" />
+          <StatCard label="Avg. students per assignment" value={t.assignments ? (t.latestSubmissions / t.assignments).toFixed(1) : '0'} />
         </StatStrip>
       ) : (
         <StatStrip>
-          <StatCard label="Published" value={t.assignments} icon="book" /><StatCard label="Open now" value={t.open} icon="clock" tone="emerald" />
-          <StatCard label="Handed in" value={t.submitted} icon="check" tone="violet" /><StatCard label="To do" value={t.pending} icon="flag" tone="amber" />
+          <StatCard label="Published" value={t.assignments} /><StatCard label="Open now" value={t.open} tone="emerald" />
+          <StatCard label="Handed in" value={t.submitted} /><StatCard label="To do" value={t.pending} tone="amber" />
         </StatStrip>
       ))}
       <div className="mb-5 flex flex-wrap items-center gap-3">

@@ -23,8 +23,8 @@ export default function SubmissionHistory() {
       <PageHeader title="My submissions" subtitle="Every version you have uploaded, newest first." />
       {stats && (
         <StatStrip>
-          <StatCard label="Total uploads" value={stats.totals.versions} icon="upload" /><StatCard label="Assignments handed in" value={stats.totals.submitted} icon="check" tone="emerald" />
-          <StatCard label="Late" value={stats.totals.lateSubmissions} icon="clock" tone="amber" /><StatCard label="Avg. versions" value={stats.totals.avgVersions} icon="layers" tone="sky" />
+          <StatCard label="Total uploads" value={stats.totals.versions} /><StatCard label="Assignments handed in" value={stats.totals.submitted} tone="emerald" />
+          <StatCard label="Late" value={stats.totals.lateSubmissions} tone="amber" /><StatCard label="Avg. versions" value={stats.totals.avgVersions} />
         </StatStrip>
       )}
       {subs.length === 0 ? <Empty title="No submissions yet">Open an assignment to upload your first file.</Empty> : (

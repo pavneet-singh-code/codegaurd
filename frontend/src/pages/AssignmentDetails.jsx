@@ -44,13 +44,13 @@ export default function AssignmentDetails() {
       </PageHeader>
       {stats && (isProf ? (() => { const a = stats.byAssignment.find((x) => x._id === id); return a && (
         <StatStrip>
-          <StatCard label="Students submitted" value={a.submitted} icon="users" tone="sky" /><StatCard label="Late submissions" value={a.late} icon="clock" tone="amber" />
-          <StatCard label="Analyses run" value={a.analysisCount} icon="shield" /><StatCard label="Highest similarity" value={a.analysisCount ? pct(a.maxSimilarity) : '-'} hint={a.analysisCount ? `${a.flaggedPairs} pairs flagged` : 'Not analysed yet'} icon="flag" tone="rose" />
+          <StatCard label="Students submitted" value={a.submitted} /><StatCard label="Late submissions" value={a.late} tone="amber" />
+          <StatCard label="Analyses run" value={a.analysisCount} /><StatCard label="Highest similarity" value={a.analysisCount ? pct(a.maxSimilarity) : '-'} hint={a.analysisCount ? `${a.flaggedPairs} pairs flagged` : 'Not analysed yet'} tone="rose" />
         </StatStrip>); })() : (() => { const a = stats.assignments.find((x) => x._id === id); return a && (
         <StatStrip>
-          <StatCard label="Your status" value={a.state === 'SUBMITTED' ? 'Submitted' : a.state === 'PENDING' ? 'To do' : 'Missed'} icon="check" tone={a.state === 'SUBMITTED' ? 'emerald' : a.state === 'PENDING' ? 'amber' : 'rose'} />
-          <StatCard label="Your versions" value={a.versions} icon="layers" tone="sky" /><StatCard label="Deadline" value={dueText(a.deadline)} hint={fmtDate(a.deadline)} icon="clock" tone="amber" />
-          <StatCard label="Last upload" value={a.lastSubmittedAt ? fmtDate(a.lastSubmittedAt).split(',')[0] : '-'} hint={a.isLate ? 'Marked late' : ''} icon="upload" />
+          <StatCard label="Your status" value={a.state === 'SUBMITTED' ? 'Submitted' : a.state === 'PENDING' ? 'To do' : 'Missed'} tone={a.state === 'SUBMITTED' ? 'emerald' : a.state === 'PENDING' ? 'amber' : 'rose'} />
+          <StatCard label="Your versions" value={a.versions} /><StatCard label="Deadline" value={dueText(a.deadline)} hint={fmtDate(a.deadline)} tone="amber" />
+          <StatCard label="Last upload" value={a.lastSubmittedAt ? fmtDate(a.lastSubmittedAt).split(',')[0] : '-'} hint={a.isLate ? 'Marked late' : ''} />
         </StatStrip>); })())}
       <div className="card mb-8">
         <div className="mb-3 flex flex-wrap items-center gap-2"><StatusBadge status={assignment.status} />

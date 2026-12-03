@@ -1,4 +1,4 @@
-import { Fragment, useCallback, useEffect, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import api, { errorMessage } from '../services/api.js';
 import RibbonMap from '../components/RibbonMap.jsx';
@@ -54,13 +54,12 @@ export default function ReportPage() {
 
   useEffect(() => { api.get(`/analyses/${id}`).then((r) => setMeta(r.data.analysis)).catch((e) => setError(errorMessage(e))); }, [id]);
 
-  const loadRows = useCallback(() => {
+  useEffect(() => {
     const params = { page, limit: 15, sort: filters.sort, order: filters.order };
     if (filters.minScore !== '') params.threshold = Number(filters.minScore) / 100;
     if (filters.status) params.status = filters.status;
     api.get(`/analyses/${id}/results`, { params }).then((r) => { setRows(r.data.results); setPagination(r.data.pagination); }).catch((e) => setError(errorMessage(e)));
   }, [id, page, filters]);
-  useEffect(() => { loadRows(); }, [loadRows]);
 
   const download = async () => {
     try {

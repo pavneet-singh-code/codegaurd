@@ -44,28 +44,23 @@ export default function Insights() {
               label="Assignments analysed"
               value={analysed.length}
               hint={`of ${totals.assignments}`}
-              icon="shield"
             />
             <StatCard
               label="Pairs at 80% or more"
               value={high}
               hint="Strongest overlaps"
-              icon="flag"
               tone="rose"
             />
             <StatCard
               label="Pairs under 30%"
               value={low}
               hint="Mostly unrelated work"
-              icon="check"
               tone="emerald"
             />
             <StatCard
               label="Avg. highest similarity"
               value={pct(avgMax)}
               hint="Per analysed assignment"
-              icon="trend"
-              tone="violet"
             />
           </StatStrip>
 
