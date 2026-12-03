@@ -17,10 +17,10 @@ export default function ProfessorOverview({ stats, user }) {
       </PageHeader>
 
       <StatStrip>
-        <StatCard label="Assignments" value={totals.assignments} hint={`${totals.open} open, ${totals.closed} closed`} icon="book" />
-        <StatCard label="Students submitting" value={totals.students} hint={`${totals.latestSubmissions} current submissions`} icon="users" tone="sky" />
-        <StatCard label="Uploads this week" value={week} hint={`${totals.submissions} versions in total`} icon="upload" tone="emerald" />
-        <StatCard label="Pairs to review" value={totals.flaggedPairs} hint={`of ${totals.pairsCompared} compared in the latest analyses`} icon="flag" tone="amber" />
+        <StatCard label="Assignments" value={totals.assignments} hint={`${totals.open} open, ${totals.closed} closed`} />
+        <StatCard label="Students submitting" value={totals.students} hint={`${totals.latestSubmissions} current submissions`} />
+        <StatCard label="Uploads this week" value={week} hint={`${totals.submissions} versions in total`} tone="emerald" />
+        <StatCard label="Pairs to review" value={totals.flaggedPairs} hint={`of ${totals.pairsCompared} compared in the latest analyses`} tone="amber" />
       </StatStrip>
 
       <div className="grid gap-6 xl:grid-cols-3">

@@ -12,10 +12,10 @@ export default function StudentOverview({ stats, user }) {
       </PageHeader>
 
       <StatStrip>
-        <StatCard label="Open assignments" value={totals.open} hint={`${totals.assignments} published in total`} icon="book" />
-        <StatCard label="Handed in" value={totals.submitted} hint={`${totals.versions} uploads including new versions`} icon="check" tone="emerald" />
-        <StatCard label="Still to submit" value={totals.pending} hint={totals.missed ? `${totals.missed} missed` : 'Nothing overdue'} icon="clock" tone="amber" />
-        <StatCard label="On-time rate" value={totals.onTimeRate === null ? '-' : `${Math.round(totals.onTimeRate * 100)}%`} hint={totals.submitted ? `${totals.lateSubmissions} late of ${totals.submitted}` : 'Submit something to see this'} icon="trend" tone="violet" />
+        <StatCard label="Open assignments" value={totals.open} hint={`${totals.assignments} published in total`} />
+        <StatCard label="Handed in" value={totals.submitted} hint={`${totals.versions} uploads including new versions`} tone="emerald" />
+        <StatCard label="Still to submit" value={totals.pending} hint={totals.missed ? `${totals.missed} missed` : 'Nothing overdue'} tone="amber" />
+        <StatCard label="On-time rate" value={totals.onTimeRate === null ? '-' : `${Math.round(totals.onTimeRate * 100)}%`} hint={totals.submitted ? `${totals.lateSubmissions} late of ${totals.submitted}` : 'Submit something to see this'} />
       </StatStrip>
 
       <div className="grid gap-6 xl:grid-cols-3">

@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState, useCallback } from 'react';
+import { createContext, useContext, useEffect, useState } from 'react';
 import api, { TOKEN_KEY } from '../services/api.js';
 
 export const AuthContext = createContext(null);
@@ -19,7 +19,7 @@ export function AuthProvider({ children }) {
     return () => window.removeEventListener('codeguard:logout', onLogout);
   }, []);
 
-  const finish = useCallback((data) => { localStorage.setItem(TOKEN_KEY, data.token); setUser(data.user); return data.user; }, []);
+  const finish = (data) => { localStorage.setItem(TOKEN_KEY, data.token); setUser(data.user); return data.user; };
   const login = async (email, password) => finish((await api.post('/auth/login', { email, password })).data);
   const register = async (form) => finish((await api.post('/auth/register', form)).data);
   const logout = () => { localStorage.removeItem(TOKEN_KEY); setUser(null); };
