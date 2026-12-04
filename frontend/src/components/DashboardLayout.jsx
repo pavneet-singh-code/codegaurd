@@ -22,6 +22,8 @@ const NAV = {
   ],
 };
 const ACCOUNT = [{ to: '/settings', label: 'Settings', icon: 'sliders' }, { to: '/help', label: 'Help & guide', icon: 'help' }];
+// Top-level page titles come from the nav labels, so the two never drift apart.
+const PAGE_TITLES = Object.fromEntries([...NAV.PROFESSOR, ...NAV.STUDENT, ...ACCOUNT].map((n) => [n.to, n.label]));
 
 function titleFor(path) {
   if (/^\/assignments\/new/.test(path)) return 'New assignment';
@@ -30,12 +32,11 @@ function titleFor(path) {
   if (/^\/assignments\/[^/]+\/submit/.test(path)) return 'Submit assignment';
   if (/^\/assignments\/[^/]+/.test(path)) return 'Assignment';
   if (/^\/analyses\/[^/]+/.test(path)) return 'Similarity report';
-  return { '/dashboard': 'Overview', '/assignments': 'Assignments', '/analyses': 'Analyses', '/insights': 'Insights', '/students': 'Students', '/submissions': 'My submissions', '/submit': 'Submit assignment', '/progress': 'Progress', '/settings': 'Settings', '/help': 'Help & guide' }[path] || 'CodeGuard';
+  return PAGE_TITLES[path] || 'CodeGuard';
 }
 
 function Sidebar({ open, onClose }) {
   const { user, logout } = useAuth();
-  const navigate = useNavigate();
   const { stats } = useStats();
   const isProf = user.role === 'PROFESSOR';
   const badge = { '/analyses': isProf && stats?.totals.flaggedPairs ? stats.totals.flaggedPairs : null, '/assignments': stats ? (isProf ? stats.totals.open : stats.totals.pending) || null : null };
@@ -63,7 +64,7 @@ function Sidebar({ open, onClose }) {
         <div className="mt-auto border-t border-white/10 px-6 pt-4">
           <p className="truncate text-sm font-semibold text-white">{user.name}</p>
           <p className="text-xs capitalize text-slate-400">{user.role.toLowerCase()}</p>
-          <button onClick={() => { logout(); navigate('/login'); }} className="mt-3 flex items-center gap-2 text-sm text-slate-300 hover:text-white"><Icon name="logout" className="h-4 w-4" />Log out</button>
+          <button onClick={logout} className="mt-3 flex items-center gap-2 text-sm text-slate-300 hover:text-white"><Icon name="logout" className="h-4 w-4" />Log out</button>
         </div>
       </aside>
     </>
@@ -109,7 +110,6 @@ function Bell() {
 
 function UserMenu() {
   const { user, logout } = useAuth();
-  const navigate = useNavigate();
   const [open, setOpen] = useState(false);
   const ref = useRef(null);
   useOutsideClose(ref, () => setOpen(false));
@@ -124,7 +124,7 @@ function UserMenu() {
           <div className="border-b border-slate-100 px-3 py-2"><p className="truncate text-sm font-semibold">{user.name}</p><p className="truncate text-xs text-slate-500">{user.email}</p></div>
           <Link to="/settings" onClick={() => setOpen(false)} className="mt-1 block rounded-lg px-3 py-2 text-sm hover:bg-slate-50">Settings</Link>
           <Link to="/help" onClick={() => setOpen(false)} className="block rounded-lg px-3 py-2 text-sm hover:bg-slate-50">Help & guide</Link>
-          <button className="block w-full rounded-lg px-3 py-2 text-left text-sm text-rose-600 hover:bg-rose-50" onClick={() => { logout(); navigate('/login'); }}>Log out</button>
+          <button className="block w-full rounded-lg px-3 py-2 text-left text-sm text-rose-600 hover:bg-rose-50" onClick={logout}>Log out</button>
         </div>
       )}
     </div>
