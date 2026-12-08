@@ -59,3 +59,5 @@ Backend settings are documented in `backend/.env.example`. Common options includ
 - `DEFAULT_THRESHOLD`, `KGRAM_SIZE`, and `WINNOW_WINDOW` for similarity analysis defaults
 
 The frontend's `.env.example` contains the default API URL. Do not commit real `.env` files or secrets.
+
+For the full documentation set, start at the [documentation index](docs/README.md).
