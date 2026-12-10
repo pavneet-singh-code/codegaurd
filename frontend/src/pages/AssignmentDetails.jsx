@@ -5,6 +5,37 @@ import { useAuth } from '../context/AuthContext.jsx';
 import { Badge, Empty, ErrorMessage, Loading, PageHeader, Pagination, StatCard, StatStrip, StatusBadge, dueText, fmtDate, pct } from '../components/ui.jsx';
 import { useStats } from '../context/StatsContext.jsx';
 
+// Professor view: this assignment's numbers from stats.byAssignment.
+function ProfStats({ stats, id }) {
+  const a = stats.byAssignment.find((x) => x._id === id);
+  if (!a) return null;
+  return (
+    <StatStrip>
+      <StatCard label="Students submitted" value={a.submitted} />
+      <StatCard label="Late submissions" value={a.late} tone="amber" />
+      <StatCard label="Analyses run" value={a.analysisCount} />
+      <StatCard label="Highest similarity" value={a.analysisCount ? pct(a.maxSimilarity) : '-'} hint={a.analysisCount ? `${a.flaggedPairs} pairs flagged` : 'Not analysed yet'} tone="rose" />
+    </StatStrip>
+  );
+}
+
+const STUDENT_STATE = { SUBMITTED: ['Submitted', 'emerald'], PENDING: ['To do', 'amber'], MISSED: ['Missed', 'rose'] };
+
+// Student view: the student's own progress on this assignment from stats.assignments.
+function StudentStats({ stats, id }) {
+  const a = stats.assignments.find((x) => x._id === id);
+  if (!a) return null;
+  const [stateLabel, stateTone] = STUDENT_STATE[a.state] || STUDENT_STATE.MISSED;
+  return (
+    <StatStrip>
+      <StatCard label="Your status" value={stateLabel} tone={stateTone} />
+      <StatCard label="Your versions" value={a.versions} />
+      <StatCard label="Deadline" value={dueText(a.deadline)} hint={fmtDate(a.deadline)} tone="amber" />
+      <StatCard label="Last upload" value={a.lastSubmittedAt ? fmtDate(a.lastSubmittedAt).split(',')[0] : '-'} hint={a.isLate ? 'Marked late' : ''} />
+    </StatStrip>
+  );
+}
+
 export default function AssignmentDetails() {
   const { id } = useParams();
   const { user } = useAuth();
@@ -42,16 +73,7 @@ export default function AssignmentDetails() {
           </>
         ) : assignment.status === 'OPEN' && <Link className="btn btn-primary" to={`/assignments/${id}/submit`}>Submit code</Link>}
       </PageHeader>
-      {stats && (isProf ? (() => { const a = stats.byAssignment.find((x) => x._id === id); return a && (
-        <StatStrip>
-          <StatCard label="Students submitted" value={a.submitted} /><StatCard label="Late submissions" value={a.late} tone="amber" />
-          <StatCard label="Analyses run" value={a.analysisCount} /><StatCard label="Highest similarity" value={a.analysisCount ? pct(a.maxSimilarity) : '-'} hint={a.analysisCount ? `${a.flaggedPairs} pairs flagged` : 'Not analysed yet'} tone="rose" />
-        </StatStrip>); })() : (() => { const a = stats.assignments.find((x) => x._id === id); return a && (
-        <StatStrip>
-          <StatCard label="Your status" value={a.state === 'SUBMITTED' ? 'Submitted' : a.state === 'PENDING' ? 'To do' : 'Missed'} tone={a.state === 'SUBMITTED' ? 'emerald' : a.state === 'PENDING' ? 'amber' : 'rose'} />
-          <StatCard label="Your versions" value={a.versions} /><StatCard label="Deadline" value={dueText(a.deadline)} hint={fmtDate(a.deadline)} tone="amber" />
-          <StatCard label="Last upload" value={a.lastSubmittedAt ? fmtDate(a.lastSubmittedAt).split(',')[0] : '-'} hint={a.isLate ? 'Marked late' : ''} />
-        </StatStrip>); })())}
+      {stats && (isProf ? <ProfStats stats={stats} id={id} /> : <StudentStats stats={stats} id={id} />)}
       <div className="card mb-8">
         <div className="mb-3 flex flex-wrap items-center gap-2"><StatusBadge status={assignment.status} />
           {!assignment.allowLateSubmissions && <Badge tone="amber">No late submissions</Badge>}
