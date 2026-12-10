@@ -1,5 +1,5 @@
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import api, { errorMessage } from '../services/api.js';
 import { useStats } from '../context/StatsContext.jsx';
@@ -81,7 +81,6 @@ function Receipt({ result, assignment, onAnother }) {
 
 export function SubmitView({ assignments, selectedId, onSelect, info, file, text, onFile, problem, progress, busy, error, onSubmit, result, onAnother }) {
   const [drag, setDrag] = useState(false);
-  const input = useRef(null);
 
   const assignment = assignments.find((a) => a._id === selectedId);
 
@@ -180,7 +179,6 @@ export function SubmitView({ assignments, selectedId, onSelect, info, file, text
                   </p>
 
                   <input
-                    ref={input}
                     type="file"
                     accept={EXT[assignment.programmingLanguage]}
                     className="sr-only"

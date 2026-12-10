@@ -24,8 +24,8 @@ export default function Analyses() {
       <PageHeader title="Analyses" subtitle="Every similarity analysis you have run, newest first." />
       {t && (
         <StatStrip>
-          <StatCard label="Analyses run" value={t.analysesRun} icon="shield" /><StatCard label="Pairs compared" value={t.pairsCompared} hint="Latest analysis per assignment" icon="layers" tone="sky" />
-          <StatCard label="Pairs flagged" value={t.flaggedPairs} icon="flag" tone="amber" /><StatCard label="Flag rate" value={`${flagRate}%`} hint="Flagged pairs divided by pairs compared" icon="chart" tone="violet" />
+          <StatCard label="Analyses run" value={t.analysesRun} /><StatCard label="Pairs compared" value={t.pairsCompared} hint="Latest analysis per assignment" />
+          <StatCard label="Pairs flagged" value={t.flaggedPairs} tone="amber" /><StatCard label="Flag rate" value={`${flagRate}%`} hint="Flagged pairs divided by pairs compared" />
         </StatStrip>
       )}
       {rows.length === 0 ? <Empty title="No analyses yet">Open an assignment with at least two submissions and choose Plagiarism analysis.</Empty> : (
