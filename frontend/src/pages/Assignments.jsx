@@ -18,10 +18,12 @@ export default function Assignments() {
   const [lang, setLang] = useState('');
 
   useEffect(() => { api.get('/assignments', { params: { limit: 100 } }).then((r) => setList(r.data.assignments)).catch((e) => setError(errorMessage(e))); }, []);
+  // Student stats add submission state to each assignment card.
   const stateById = useMemo(() => new Map((!isProf && stats ? stats.assignments : []).map((a) => [a._id, a])), [stats, isProf]);
 
   if (error) return <ErrorMessage error={error} />;
   if (!list) return <Loading />;
+  // Keep the title query URL-backed; status and language filters remain local.
   const shown = list.filter((a) => (!q || a.title.toLowerCase().includes(q.toLowerCase())) && (!status || a.status === status) && (!lang || a.programmingLanguage === lang));
   const t = stats?.totals;
   return (

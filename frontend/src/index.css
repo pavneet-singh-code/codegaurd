@@ -2,11 +2,12 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Global page defaults and keyboard-focus styling. */
 @layer base {
   body {
     @apply font-sans text-ink antialiased;
     background-color: #F2F6F8;
-    /* graph paper */
+    /* A subtle graph-paper grid sits behind the page content. */
     background-image: linear-gradient(rgba(16, 41, 74, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(16, 41, 74, 0.05) 1px, transparent 1px);
     background-size: 24px 24px;
   }
@@ -14,6 +15,7 @@
   :focus-visible { outline: 2px solid #D62839; outline-offset: 2px; }
 }
 
+/* Shared controls and visual accents used throughout the frontend. */
 @layer components {
   .btn { @apply inline-flex items-center justify-center rounded px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50; }
   .btn-primary { @apply bg-indigo-600 text-white hover:bg-indigo-700; }
@@ -29,4 +31,5 @@
   .stamp-in { animation: stamp-in 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
 }
 @keyframes stamp-in { from { opacity: 0; transform: scale(1.7) rotate(-14deg); } to { opacity: 1; transform: scale(1) rotate(-6deg); } }
+/* Disable the receipt animation for users who prefer reduced motion. */
 @media (prefers-reduced-motion: reduce) { .stamp-in { animation: none; } }

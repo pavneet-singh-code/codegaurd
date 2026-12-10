@@ -48,7 +48,7 @@ const analyzeRules = [
   body('windowSize').optional().isInt({ min: 1, max: 20 }).toInt(),
 ];
 
-// ---------- auth ----------
+// Authentication and account management
 router.post('/auth/register', registerRules, validate, auth.register);
 router.post('/auth/login', loginRules, validate, auth.login);
 router.get('/auth/me', authenticate, auth.me);
@@ -58,18 +58,18 @@ router.post('/auth/change-password', authenticate, [
   body('newPassword').isString().isLength({ min: 8, max: 72 }).withMessage('newPassword must be 8-72 characters'),
 ], validate, auth.changePassword);
 
-// ---------- dashboard statistics ----------
+// Role-specific dashboard statistics
 router.get('/stats/professor', authenticate, PROF, stats.professor);
 router.get('/stats/student', authenticate, STUDENT, stats.student);
 
-// ---------- assignments ----------
+// Assignment creation, listing, updates, and closure
 router.post('/assignments', authenticate, PROF, assignmentRules(false), validate, assignments.create);
 router.get('/assignments', authenticate, [query('status').optional().isString()], validate, assignments.list);
 router.get('/assignments/:id', authenticate, idParam(), validate, assignments.get);
 router.put('/assignments/:id', authenticate, PROF, idParam(), assignmentRules(true), validate, assignments.update);
 router.patch('/assignments/:id/close', authenticate, PROF, idParam(), validate, assignments.close);
 
-// ---------- submissions ----------
+// Submission uploads, history, and versions
 router.post('/assignments/:id/submissions', authenticate, STUDENT, idParam(), validate, assignments.loadAssignment,
   submissions.ensureAcceptingSubmissions, upload, submissions.create);
 router.get('/assignments/:id/submissions', authenticate, idParam(), validate, assignments.loadAssignment, submissions.listForAssignment);
@@ -77,7 +77,7 @@ router.get('/submissions/mine', authenticate, STUDENT, submissions.listMine); //
 router.get('/submissions/:id', authenticate, idParam(), validate, submissions.get);
 router.get('/submissions/:id/versions', authenticate, idParam(), validate, submissions.versions);
 
-// ---------- analyses ----------
+// Similarity analysis, results, and report exports
 router.post('/assignments/:id/analyze', authenticate, PROF, analyzeRules, validate, analyses.start);
 router.get('/assignments/:id/analyses', authenticate, PROF, idParam(), validate, analyses.listForAssignment);
 router.get('/analyses', authenticate, PROF, analyses.listRecent);
