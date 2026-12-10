@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import api, { errorMessage } from '../services/api.js';
 import { useStats } from '../context/StatsContext.jsx';
-import { Badge, Empty, ErrorMessage, Loading, PageHeader, dueText, fmtDate } from '../components/ui.jsx';
+import { Badge, Empty, LoadState, ErrorMessage, PageHeader, dueText, fmtDate } from '../components/ui.jsx';
 
 const MAX_BYTES = 256 * 1024; // the server enforces its own limit as well
 const EXT = { java: '.java', python: '.py' };
@@ -337,7 +337,7 @@ export default function SubmitCode() {
     }
   };
 
-  if (!assignments) return error ? <ErrorMessage error={error} /> : <Loading />;
+  if (!assignments) return <LoadState error={error} />;
 
   return (
     <>

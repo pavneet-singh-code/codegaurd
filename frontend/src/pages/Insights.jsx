@@ -1,13 +1,13 @@
 
 import { Link } from 'react-router-dom';
 import { useStats } from '../context/StatsContext.jsx';
-import { Empty, ErrorMessage, Loading, PageHeader, Panel, StatCard, StatStrip, StatusBadge, ScoreBar, pct } from '../components/ui.jsx';
+import { Empty, LoadState, PageHeader, Panel, StatCard, StatStrip, StatusBadge, ScoreBar, pct } from '../components/ui.jsx';
 import { BarChart, Donut, HBars } from '../components/charts.jsx';
 
 export default function Insights() {
   const { stats, error } = useStats();
 
-  if (!stats) return error ? <ErrorMessage error={error} /> : <Loading />;
+  if (!stats) return <LoadState error={error} />;
 
   const { totals, similarityBuckets, topPairs, byAssignment } = stats;
 

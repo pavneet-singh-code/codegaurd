@@ -2,7 +2,7 @@ import { Fragment, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import api, { errorMessage } from '../services/api.js';
 import RibbonMap from '../components/RibbonMap.jsx';
-import { Empty, ErrorMessage, Loading, PageHeader, Pagination, ScoreBar, StatusBadge, fmtDate, pct } from '../components/ui.jsx';
+import { Empty, LoadState, ErrorMessage, Loading, PageHeader, Pagination, ScoreBar, StatusBadge, fmtDate, pct } from '../components/ui.jsx';
 
 function PairDetail({ analysisId, resultId }) {
   const [data, setData] = useState(null);
@@ -70,7 +70,7 @@ export default function ReportPage() {
   };
   const setFilter = (k) => (e) => { setPage(1); setFilters({ ...filters, [k]: e.target.value }); };
 
-  if (!meta) return error ? <ErrorMessage error={error} /> : <Loading />;
+  if (!meta) return <LoadState error={error} />;
   const stats = [['Status', <StatusBadge key="s" status={meta.status} />], ['Submissions', meta.totalSubmissions], ['Pairs compared', meta.totalPairsCompared],
     ['Flagged for review', meta.flaggedPairs], ['Threshold', `${Math.round(meta.threshold * 100)}%`], ['k-gram / window', `${meta.parameters.kgramSize} / ${meta.parameters.windowSize}`]];
   return (

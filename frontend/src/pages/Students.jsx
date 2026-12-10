@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { useStats } from '../context/StatsContext.jsx';
-import { Badge, Empty, ErrorMessage, Loading, PageHeader, ScoreBar, StatCard, StatStrip } from '../components/ui.jsx';
+import { Badge, Empty, LoadState, PageHeader, ScoreBar, StatCard, StatStrip } from '../components/ui.jsx';
 import Icon from '../components/icons.jsx';
 
 export default function Students() {
   const { stats, error } = useStats();
   const [q, setQ] = useState('');
-  if (!stats) return error ? <ErrorMessage error={error} /> : <Loading />;
+  if (!stats) return <LoadState error={error} />;
   const { students } = stats;
   const shown = students.filter((s) => `${s.name} ${s.email}`.toLowerCase().includes(q.toLowerCase()));
   const involved = students.filter((s) => s.flaggedPairs > 0).length;
