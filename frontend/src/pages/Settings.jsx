@@ -1,12 +1,10 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import api, { errorMessage } from '../services/api.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import { Badge, ErrorMessage, PageHeader, Panel } from '../components/ui.jsx';
 
 export default function Settings() {
   const { user, logout, refreshUser } = useAuth();
-  const navigate = useNavigate();
   const [name, setName] = useState(user.name);
   const [pw, setPw] = useState({ currentPassword: '', newPassword: '' });
   const [msg, setMsg] = useState({ profile: '', password: '' });
@@ -47,7 +45,7 @@ export default function Settings() {
         </Panel>
         <Panel title="Session" className="lg:col-span-2">
           <div className="flex flex-wrap items-center justify-between gap-3"><p className="text-sm text-slate-600">Sign out on this device. Your token is removed from the browser.</p>
-            <button className="btn btn-danger" onClick={() => { logout(); navigate('/login'); }}>Log out</button></div>
+            <button className="btn btn-danger" onClick={logout}>Log out</button></div>
         </Panel>
       </div>
     </>
